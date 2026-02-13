@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Para Ti ❤️</title>
+
+<!-- Favicon corazón -->
+<link rel="icon" href="data:image/svg+xml,
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>
+<text y='0.9em' font-size='90'>❤️</text>
+</svg>">
+
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  font-family:'Georgia', serif;
+  color:white;
+  text-align:center;
+  background:black;
+}
+
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:0;
+}
+
+.contenido{
+  position:relative;
+  z-index:2;
+  margin-top:120px;
+}
+
+h1{
+  font-size:42px;
+}
+
+button{
+  padding:15px 35px;
+  font-size:22px;
+  margin:15px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+}
+
+#si{
+  background:#ff4d6d;
+  color:white;
+  font-size:30px;
+}
+
+#no{
+  background:#111;
+  color:white;
+  position:relative;
+}
+
+/* LIBRO */
+#libroContainer{
+  display:none;
+  margin-top:80px;
+  perspective:2000px;
+}
+
+.libro{
+  width:500px;
+  height:300px;
+  margin:0 auto;
+  position:relative;
+  transform-style:preserve-3d;
+  cursor:pointer;
+}
+
+.tapaLibro{
+  width:100%;
+  height:100%;
+  background:#6b1e2b;
+  position:absolute;
+  transform-origin:left;
+  transition:1.5s;
+  border-radius:8px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.6);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+.textoTapa h2{
+  color:white;
+  font-size:32px;
+  margin:0;
+}
+
+.textoTapa p{
+  color:#ffd6e0;
+  margin-top:10px;
+  font-size:18px;
+}
+
+.paginas{
+  width:100%;
+  height:100%;
+  background:#fdf6e3;
+  position:absolute;
+  padding:30px;
+  box-sizing:border-box;
+  color:#5a0f1c;
+  font-size:18px;
+  line-height:1.6;
+  border-radius:8px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:left;
+  opacity:0;
+  transition:1s;
+}
+
+.abierto .tapaLibro{
+  transform:rotateY(-160deg);
+}
+
+.abierto .paginas{
+  opacity:1;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="contenido">
+  <h1 id="pregunta">¿Quieres ser mi San Valentín? ❤️</h1>
+
+  <button id="si" onclick="mostrarLibro()">shi</button>
+  <button id="no" onclick="cambiarTexto()">No</button>
+
+  <div id="libroContainer">
+    <div class="libro" id="libro" onclick="abrirLibro()">
+
+      <div class="tapaLibro">
+        <div class="textoTapa">
+          <h2>my solecito &lt;3</h2>
+          <p>dale click</p>
+        </div>
+      </div>
+
+      <div class="paginas">
+        ay shii sos mi san valentin ahora mi niña hermosa &lt;3,
+        no sabes cuanto tiempo quise pasar un san valentin con vosh,
+        antes era como un dia cualquiera para mi pero ahora es importante
+        por que tengo con quien pasarlo y es con la personita que mas amo
+        en este mundo, gracias por querer ser mi sanvalentin mi amor &lt;3
+        ti amooo ❤️
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+/* ESTRELLAS */
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let stars = [];
+for(let i=0;i<200;i++){
+  stars.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    size:Math.random()*2,
+    speed:Math.random()*0.5
+  });
+}
+
+function animateStars(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="white";
+  stars.forEach(s=>{
+    ctx.beginPath();
+    ctx.arc(s.x,s.y,s.size,0,Math.PI*2);
+    ctx.fill();
+    s.y+=s.speed;
+    if(s.y>canvas.height){
+      s.y=0;
+      s.x=Math.random()*canvas.width;
+    }
+  });
+  requestAnimationFrame(animateStars);
+}
+animateStars();
+
+/* BOTÓN NO */
+let frasesNo = [
+  "daa dale deci que shi amor",
+  "como que no:<",
+  "apreta el si dale o si no,no bes",
+  "otra ve bo lale lale apreta el shi,no te hagas la difcil bonita"
+];
+
+let contador = 0;
+let movimientoActivo = false;
+
+function cambiarTexto(){
+  const btn = document.getElementById("no");
+
+  if(contador < frasesNo.length){
+    btn.innerText = frasesNo[contador];
+    contador++;
+  } 
+  else if(contador === frasesNo.length){
+    btn.innerText = "No";
+    contador++;
+    iniciarMovimiento();
+  }
+}
+
+function iniciarMovimiento(){
+  if(movimientoActivo) return;
+  movimientoActivo = true;
+
+  const btn = document.getElementById("no");
+
+  setInterval(()=>{
+    btn.style.position="absolute";
+    btn.style.left=Math.random()*(window.innerWidth-150)+"px";
+    btn.style.top=Math.random()*(window.innerHeight-80)+"px";
+  },150);
+}
+
+function mostrarLibro(){
+  document.getElementById("pregunta").style.display="none";
+  document.getElementById("si").style.display="none";
+  document.getElementById("no").style.display="none";
+  document.getElementById("libroContainer").style.display="block";
+}
+
+function abrirLibro(){
+  document.getElementById("libro").classList.toggle("abierto");
+}
+</script>
+
+</body>
+</html>
